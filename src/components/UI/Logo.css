@@ -1,0 +1,224 @@
+.logo-container {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  font-family: 'Outfit', sans-serif;
+  user-select: none;
+  transition: var(--transition);
+  cursor: pointer;
+}
+
+/* Size Variants */
+.logo-small {
+  gap: 8px;
+}
+.logo-small .logo-badge-inner {
+  width: 28px;
+  height: 28px;
+}
+.logo-small .logo-word-one,
+.logo-small .logo-word-two {
+  font-size: 1.1rem;
+}
+.logo-small .logo-tagline {
+  font-size: 0.55rem;
+  letter-spacing: 1.5px;
+}
+
+.logo-medium .logo-badge-inner {
+  width: 36px;
+  height: 36px;
+}
+.logo-medium .logo-word-one,
+.logo-medium .logo-word-two {
+  font-size: 1.4rem;
+}
+.logo-medium .logo-tagline {
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+}
+
+.logo-large .logo-badge-inner {
+  width: 46px;
+  height: 46px;
+}
+.logo-large .logo-word-one,
+.logo-large .logo-word-two {
+  font-size: 1.8rem;
+}
+.logo-large .logo-tagline {
+  font-size: 0.8rem;
+  letter-spacing: 3px;
+}
+
+/* Badge Styling */
+.logo-badge {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.logo-badge-inner {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent) 0%, #b8901c 100%);
+  box-shadow: 0 4px 10px rgba(212, 175, 55, 0.25);
+  transition: var(--transition);
+  border: 2px solid var(--white);
+  z-index: 2;
+}
+
+.logo-icon {
+  color: var(--white);
+  transition: transform 0.3s ease;
+}
+
+/* Glow Effect */
+.logo-glow {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: var(--accent);
+  filter: blur(6px);
+  border-radius: 50%;
+  opacity: 0;
+  transform: scale(0.8);
+  transition: var(--transition);
+  z-index: 1;
+}
+
+/* Brand Text */
+.logo-text-wrapper {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  line-height: 1.1;
+}
+
+.logo-brand-name {
+  display: flex;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+
+.logo-word-one {
+  transition: var(--transition);
+}
+
+.logo-word-two {
+  color: var(--accent);
+  transition: var(--transition);
+}
+
+.logo-tagline {
+  font-weight: 700;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+/* Color Themes */
+/* Light theme (Navy dominant) */
+.logo-light .logo-word-one {
+  color: var(--primary);
+}
+
+/* Dark theme (White dominant for dark headers or layouts) */
+.logo-dark .logo-word-one {
+  color: var(--white);
+}
+.logo-dark .logo-tagline {
+  color: rgba(255, 255, 255, 0.7);
+}
+.logo-dark .logo-badge-inner {
+  border-color: rgba(255, 255, 255, 0.2);
+}
+
+/* Interactive States */
+.logo-container:hover .logo-badge-inner {
+  transform: rotate(-10deg) scale(1.05);
+  box-shadow: 0 6px 15px rgba(212, 175, 55, 0.4);
+}
+
+.logo-container:hover .logo-icon {
+  animation: phoneRing 0.5s ease-in-out infinite alternate;
+}
+
+.logo-container:hover .logo-glow {
+  opacity: 0.35;
+  transform: scale(1.15);
+}
+
+/* Animations */
+@keyframes phoneRing {
+  0% { transform: rotate(0deg) scale(1.1); }
+  33% { transform: rotate(-8deg) scale(1.1); }
+  66% { transform: rotate(8deg) scale(1.1); }
+  100% { transform: rotate(0deg) scale(1.1); }
+}
+
+/* Responsive Scaling */
+@media (max-width: 768px) {
+  .logo-medium .logo-badge-inner {
+    width: 32px;
+    height: 32px;
+  }
+  .logo-medium .logo-word-one,
+  .logo-medium .logo-word-two {
+    font-size: 1.25rem;
+  }
+  .logo-medium .logo-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+  }
+
+  .logo-large .logo-badge-inner {
+    width: 40px;
+    height: 40px;
+  }
+  .logo-large .logo-word-one,
+  .logo-large .logo-word-two {
+    font-size: 1.6rem;
+  }
+  .logo-large .logo-tagline {
+    font-size: 0.75rem;
+    letter-spacing: 2px;
+  }
+}
+
+@media (max-width: 480px) {
+  .logo-container {
+    gap: 8px;
+  }
+  .logo-medium .logo-badge-inner {
+    width: 28px;
+    height: 28px;
+  }
+  .logo-medium .logo-word-one,
+  .logo-medium .logo-word-two {
+    font-size: 1.15rem;
+  }
+  .logo-medium .logo-tagline {
+    font-size: 0.6rem;
+    letter-spacing: 1px;
+  }
+
+  .logo-large .logo-badge-inner {
+    width: 34px;
+    height: 34px;
+  }
+  .logo-large .logo-word-one,
+  .logo-large .logo-word-two {
+    font-size: 1.35rem;
+  }
+  .logo-large .logo-tagline {
+    font-size: 0.65rem;
+    letter-spacing: 1.5px;
+  }
+}
